@@ -1,0 +1,45 @@
+name: agents-intro
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  model-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+    entrypoint: ["/bin/sh", "-c", "ollama pull \"$$OLLAMA_MODEL\""]
+    restart: "no"
+
+  app:
+    build: .
+    depends_on:
+      model-pull:
+        condition: service_completed_successfully
+    environment:
+      OPENAI_API_KEY: local
+      OPENAI_BASE_URL: http://ollama:11434/v1
+      OPENAI_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./examples:/opt/agents/examples
+    working_dir: /opt/agents/examples
+    stdin_open: true
+    tty: true
+
+volumes:
+  ollama_data:
