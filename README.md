@@ -2,15 +2,9 @@
 
 Материалы статьи для Хабра: текст, рабочие примеры и заметки для публикации.
 
-Основной сценарий — ассистент магазина DCORP Shop. Рядом — безопасный финансовый ассистент и роутер инструментов. Сначала цикл собирается на чистом Python и Chat Completions API, затем тот же магазин переносится на LangChain `create_agent`.
-
-## Что внутри
-
-| Путь | Зачем |
-| --- | --- |
-| [article/habr.md](article/habr.md) | Текст статьи в Habr Flavored Markdown |
-| [article/publication.md](article/publication.md) | Хабы, теги и подсказки для публикации |
-| [examples/](examples/) | Запускаемые примеры по главам |
+Основной сценарий — ассистент магазина.
+Рядом — безопасный финансовый ассистент и роутер инструментов.
+Сначала цикл собирается на чистом Python и Chat Completions API, затем тот же магазин переносится на LangChain `create_agent`.
 
 ## Примеры
 
@@ -57,11 +51,11 @@ OLLAMA_MODEL=qwen2.5:3b docker compose up -d --build
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
 ```
 
-Ollama с хоста доступен на `http://localhost:11434`. Примеры можно гонять и без контейнера `app`, если выставить в `examples/.env`:
+Ollama с хоста доступен на `http://localhost:11437`. Примеры можно гонять и без контейнера `app`, если выставить в `examples/.env`:
 
 ```bash
 OPENAI_API_KEY=local
-OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_BASE_URL=http://localhost:11437/v1
 OPENAI_MODEL=qwen2.5:7b
 ```
 
@@ -98,12 +92,3 @@ python 08_tool_router.py
 ```
 
 Модель должна поддерживать tool calling. Если меняете провайдера, поправьте `OPENAI_MODEL` и при необходимости код клиента.
-
-## Публикация на Хабре
-
-1. Откройте [article/habr.md](article/habr.md).
-2. В редакторе Хабра включите markdown-режим до начала вставки.
-3. Заголовок статьи лучше вставить в поле названия, а не дублировать как `#` в теле.
-4. Хабы, теги и лид — в [article/publication.md](article/publication.md).
-5. Отметьте материал как обучающий.
-6. Перед публикацией прогоните предпросмотр: спойлеры и блоки кода на Хабре чувствительны к пустым строкам.

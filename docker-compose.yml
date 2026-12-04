@@ -3,8 +3,9 @@ name: agents-intro
 services:
   ollama:
     image: ollama/ollama:latest
+    # 11437 — порт на хосте. Внутри сети Compose Ollama слушает 11434.
     ports:
-      - "11434:11434"
+      - "11437:11434"
     volumes:
       - ollama_data:/root/.ollama
     healthcheck:
